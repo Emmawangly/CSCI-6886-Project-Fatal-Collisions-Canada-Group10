@@ -282,3 +282,44 @@ performance evaluation and repository preparation.
 The final contribution breakdown and AI usage
 disclosure will be integrated before submission.
 
+## Independent-Environment Reproduction
+
+The Member 2 Spark implementation and evaluation were
+reproduced in a separate local project workspace with
+a newly configured Python environment.
+
+The reproduction verified:
+
+| Verification item | Result |
+| --- | ---: |
+| Matching dependency versions | 13/13 |
+| Collision records retained | 1,096,085 |
+| Standardized data values matched | 12,056,935 |
+| Data-processing CSV comparisons | 8/8 |
+| E1 and E2 CSV comparisons | 6/6 |
+| Wilson confidence intervals | 22/22 |
+| Chi-square statistics | 4/4 |
+| Formal performance evaluations | 88/88 |
+| Final validation checks | 53/53 |
+
+The statistical results were reproduced successfully.
+Performance measurements were repeated independently
+and showed the same overall comparative pattern,
+although individual timing and memory measurements
+differed.
+
+The original experiment results remain in the main
+results and figures directories. Reproduced results
+are stored separately to preserve experimental
+integrity.
+
+### Reproduction Evidence
+
+- [Reproduction archive](reproduction/README.md)
+- [Reproducibility report](reproduction/docs/member2_reproducibility_report.md)
+- [Archived results](reproduction/results/)
+- [Archived figures](reproduction/figures/)
+- [SHA-256 artifact manifest](reproduction/manifest.csv)
+
+The reproduction archive contains 41 original research
+artifacts and two additional documentation files.

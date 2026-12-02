@@ -1,0 +1,7 @@
+file,baseline_rows,reproduced_rows,match,details
+spark_annual_analysis.csv,10,10,True,
+spark_chi_square.csv,4,4,True,
+spark_condition_by_year.csv,220,220,True,
+spark_condition_pooled.csv,22,22,True,
+spark_condition_unknown.csv,3,3,True,
+spark_condition_validation.csv,3,3,True,

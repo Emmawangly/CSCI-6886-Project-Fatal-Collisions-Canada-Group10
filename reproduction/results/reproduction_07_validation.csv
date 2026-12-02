@@ -1,0 +1,6 @@
+file,runs,successful_output_checks,match
+benchmark_all_runs.csv,48,48,True
+benchmark_runs.csv,40,40,True
+benchmark_pipeline_all_runs.csv,48,48,True
+benchmark_pipeline_runs.csv,40,40,True
+benchmark_memory.csv,8,8,True

@@ -1,0 +1,7 @@
+check,expected,actual,pass,independently_verified,matches_git_baseline
+Original row count,1096085,1096085,True,True,True
+Standardized row count,1096085,1096085,True,True,True
+Original column count,6,6,True,True,True
+Standardized column count,11,11,True,True,True
+Missing original records,0,0,True,True,True
+Unexpected original records,0,0,True,True,True

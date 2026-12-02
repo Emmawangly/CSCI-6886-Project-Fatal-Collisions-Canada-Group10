@@ -1,0 +1,9 @@
+file,baseline_rows,reproduced_rows,match,details
+spark_aggregation_result.csv,20,20,True,
+spark_code_distribution.csv,450,450,True,
+spark_null_summary.csv,1,1,True,
+spark_pandas_validation.csv,20,20,True,
+spark_quality_by_year.csv,80,80,True,
+spark_quality_summary.csv,8,8,True,
+spark_standardization_summary.csv,1,1,True,
+spark_unknown_by_year.csv,30,30,True,

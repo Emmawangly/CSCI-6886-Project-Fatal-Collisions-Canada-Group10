@@ -1,0 +1,9 @@
+framework,workload,rows,sampled_peak_rss_mib,sample_count,java_seen,output_match,requested_sampling_ms,scope
+Pandas,W1,105782,139.359375,17,False,True,10,Process tree including startup
+Pandas,W3,331528,154.734375,18,False,True,10,Process tree including startup
+Pandas,W5,569399,175.65625,20,False,True,10,Process tree including startup
+Pandas,W10,1096085,208.609375,20,False,True,10,Process tree including startup
+PySpark,W1,105782,593.734375,224,True,True,10,Process tree including startup
+PySpark,W3,331528,575.1875,254,True,True,10,Process tree including startup
+PySpark,W5,569399,591.015625,223,True,True,10,Process tree including startup
+PySpark,W10,1096085,606.359375,218,True,True,10,Process tree including startup

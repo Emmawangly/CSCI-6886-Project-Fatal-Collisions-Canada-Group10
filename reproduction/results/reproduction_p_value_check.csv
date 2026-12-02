@@ -1,0 +1,5 @@
+condition,version,saved_p_value,calculated_p_value,status,significant_at_0_001
+Time of Day,Original categories,0.0,0.0,Numerical underflow,True
+Weather,Original categories,2.669564580923081e-50,2.669564580923042e-50,Match,True
+Road Surface,Original categories,9.866813469785391e-91,9.866813469785391e-91,Match,True
+Road Surface,Combined rare categories 8 and 9,4.360579343466646e-89,4.360579343466646e-89,Match,True
