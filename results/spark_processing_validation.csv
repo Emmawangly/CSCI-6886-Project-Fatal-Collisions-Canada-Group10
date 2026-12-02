@@ -1,0 +1,7 @@
+check,expected,actual,pass
+Original row count,1096085,1096085,True
+Standardized row count,1096085,1096085,True
+Original column count,6,6,True
+Standardized column count,11,11,True
+Missing original records,0,0,True
+Unexpected original records,0,0,True

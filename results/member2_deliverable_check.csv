@@ -1,0 +1,42 @@
+category,file,exists,size_bytes,pass
+Environment,requirements-member2.txt,True,2074,True
+Environment,start_member2_jupyter.sh,True,337,True
+Environment,docs/member2_environment.txt,True,2679,True
+Notebooks,notebooks/00_spark_setup_test.ipynb,True,5678,True
+Notebooks,notebooks/04_spark_data_verification.ipynb,True,51291,True
+Notebooks,notebooks/05_spark_standardization.ipynb,True,28704,True
+Notebooks,notebooks/06_spark_analysis.ipynb,True,185471,True
+Notebooks,notebooks/07_performance_benchmark.ipynb,True,254118,True
+Source Code,src/benchmark.py,True,986,True
+Source Code,src/benchmark_worker.py,True,2443,True
+Data,data/processed/collisions_2012_2021.parquet,True,6968957,True
+Data,data/processed/spark_collisions_standardized.parquet,True,8515810,True
+Data Verification,results/spark_null_summary.csv,True,172,True
+Data Verification,results/spark_code_distribution.csv,True,12649,True
+Data Verification,results/spark_quality_summary.csv,True,270,True
+Data Verification,results/spark_quality_by_year.csv,True,3237,True
+Data Verification,results/spark_unknown_by_year.csv,True,967,True
+Data Verification,results/spark_aggregation_result.csv,True,283,True
+Data Verification,results/spark_pandas_validation.csv,True,678,True
+Data Verification,results/spark_standardization_summary.csv,True,187,True
+Data Verification,results/spark_processing_validation.csv,True,250,True
+Statistical Analysis,results/spark_annual_analysis.csv,True,723,True
+Statistical Analysis,results/spark_condition_pooled.csv,True,2019,True
+Statistical Analysis,results/spark_condition_by_year.csv,True,27702,True
+Statistical Analysis,results/spark_condition_validation.csv,True,178,True
+Statistical Analysis,results/spark_chi_square.csv,True,625,True
+Statistical Analysis,results/spark_condition_unknown.csv,True,225,True
+Performance Results,results/benchmark_pilot.csv,True,198,True
+Performance Results,results/benchmark_all_runs.csv,True,5538,True
+Performance Results,results/benchmark_runs.csv,True,4632,True
+Performance Results,results/benchmark_summary.csv,True,2011,True
+Performance Results,results/benchmark_comparison.csv,True,618,True
+Performance Results,results/benchmark_pipeline_all_runs.csv,True,3461,True
+Performance Results,results/benchmark_pipeline_runs.csv,True,2905,True
+Performance Results,results/benchmark_pipeline_summary.csv,True,981,True
+Performance Results,results/benchmark_pipeline_comparison.csv,True,668,True
+Performance Results,results/benchmark_memory.csv,True,714,True
+Figures,figures/spark_time_of_day_by_year.png,True,246305,True
+Figures,figures/07_runtime.png,True,155109,True
+Figures,figures/07_spark_scaling.png,True,120842,True
+Figures,figures/07_memory.png,True,143375,True

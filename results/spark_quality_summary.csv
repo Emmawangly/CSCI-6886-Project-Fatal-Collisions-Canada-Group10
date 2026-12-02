@@ -1,0 +1,9 @@
+field,status,record_count,percentage
+C_HOUR,Unknown,9214,0.8406
+C_HOUR,Valid,1086871,99.1594
+C_RSUR,Unknown,10260,0.9361
+C_RSUR,Valid,1051669,95.9478
+C_RSUR,Valid other,34156,3.1162
+C_WTHR,Unknown,15610,1.4242
+C_WTHR,Valid,1078408,98.3873
+C_WTHR,Valid other,2067,0.1886

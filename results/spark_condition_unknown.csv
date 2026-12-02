@@ -1,0 +1,4 @@
+condition,category,total_collisions,fatal_collisions,injury_collisions,fatal_percentage
+Road Surface,,10260,290,9970,2.8265107212475633
+Time of Day,,9214,192,9022,2.0837855437377906
+Weather,,15610,335,15275,2.146060217809097

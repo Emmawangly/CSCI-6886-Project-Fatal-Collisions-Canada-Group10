@@ -1,0 +1,3 @@
+framework,workload,rows,warmup_seconds,execution_seconds,output_match
+Pandas,W1,105782,0.0072898340004030615,0.006779666990041733,True
+PySpark,W1,105782,0.22687129100086167,0.09305704099824652,True
