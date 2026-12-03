@@ -1,6 +1,6 @@
 # Fatal Collisions in Canada, 2012-2021
 
-Big Data Analytics - Deliverable 2
+**CSCI 6886 | Big Data Analytics | Group 10 | Deliverable 2**
 
 Implementation and Evaluation
 
@@ -28,12 +28,16 @@ evaluation.
 
 Source: Transport Canada, National Collision Database.
 
+The shared collision-level Parquet dataset is included in the repository and covers reported fatal and non-fatal injury collisions.
+
 The processed dataset contains:
 
 - 1,096,085 collision records
 - 17,031 fatal collisions
 - 1,079,054 non-fatal injury collisions
-- 10 years of data
+- 10 years of data (2012-2021)
+- 6 original variables
+- Overall fatal collision percentage: 1.5538%
 
 See [Data Documentation](data/README.md) for the
 source, variable definitions and data requirements.
@@ -59,7 +63,12 @@ The Member 2 experiments were performed on:
 ## Installation
 
 Install Python 3.12 and Java 17 before running
-the project.
+the project. The versions below and in `requirements.txt` describe the recorded experimental environment.
+
+Clone the team repository and enter its root:
+
+    git clone https://github.com/Emmawangly/CSCI-6886-Project-Fatal-Collisions-Canada-Group10.git
+    cd CSCI-6886-Project-Fatal-Collisions-Canada-Group10
 
 From the project root, create a Python virtual
 environment:
@@ -91,7 +100,7 @@ Start JupyterLab from the project root:
 Select the Python (Fatal Collisions) kernel.
 
 An additional startup script for the original
-Member 2 macOS environment is provided:
+Member 2 macOS environment is provided (review its local configuration before use):
 
     bash start_member2_jupyter.sh
 
@@ -103,37 +112,41 @@ these files are available:
     data/processed/collisions_2012_2021.parquet
     results/pandas_aggregation_result.csv
 
-The processed Parquet file must be obtained from
-the team or regenerated using the final integrated
-data preparation workflow.
+Both files are included in the team repository. The shared Parquet was verified against the original Member 2 input during integration. The generated standardized Spark Parquet is not tracked; Notebook 05 recreates it.
 
 The Pandas aggregation reference is used to validate
 the Spark results.
 
-## Member 2 Execution Order
+## Team Execution Order
 
-Open notebooks from the notebooks directory.
+Open notebooks from the `notebooks/` directory and select the configured Python kernel. Use a separate local working copy when executing notebooks: some cells write result tables, figures and documentation.
 
-Run the notebooks in the following order:
+### Route A: Start from the included processed dataset
+
+This route does not require the original annual source files.
 
 | Notebook | Purpose |
 |---|---|
-| 00_spark_setup_test.ipynb | Verify Spark environment |
-| 04_spark_data_verification.ipynb | Verify data quality and reference results |
-| 05_spark_standardization.ipynb | Standardize variables and save Spark dataset |
-| 06_spark_analysis.ipynb | Perform E1 and E2 statistical analysis |
-| 07_performance_benchmark.ipynb | Conduct E3 performance experiments |
-| 08_final_project_validation.ipynb | Validate project files and documentation |
+| [00_spark_setup_test.ipynb](notebooks/00_spark_setup_test.ipynb) | Verify Spark environment |
+| [03_pandas_benchmark.ipynb](notebooks/03_pandas_benchmark.ipynb) | Pandas baseline and statistical analysis |
+| [04_spark_data_verification.ipynb](notebooks/04_spark_data_verification.ipynb) | Verify data quality and reference results |
+| [05_spark_standardization.ipynb](notebooks/05_spark_standardization.ipynb) | Standardize variables and save Spark dataset |
+| [06_spark_analysis.ipynb](notebooks/06_spark_analysis.ipynb) | Perform E1 and E2 statistical analysis |
+| [07_performance_benchmark.ipynb](notebooks/07_performance_benchmark.ipynb) | Conduct E3 performance experiments |
+| [08_final_project_validation.ipynb](notebooks/08_final_project_validation.ipynb) | Project validation and documentation checks |
 
-Save each notebook after execution and shut down
-its kernel before starting the next notebook.
+Save execution outputs only in the separate working copy and shut down each kernel before starting the next notebook. Notebook 08 also contains documentation-generation checks and historical Member 2 validation logic; review its checks before execution in the integrated repository.
 
-Member 1's Pandas benchmark notebook is also
-retained in the repository:
+### Route B: Start from original annual NCDB files
 
-    notebooks/03_pandas_benchmark.ipynb
+Obtain the annual source files separately and place them in `data/raw/` using the exact filenames listed in [Data Documentation](data/README.md#72-reproduction-from-the-original-annual-data).
 
-The Member 1 research workflow and raw-data preparation process are documented in the project notebooks and supporting documentation.
+| Notebook | Purpose |
+|---|---|
+| [01_pandas_pilot.ipynb](notebooks/01_pandas_pilot.ipynb) | 2019 pilot analysis |
+| [02_multi_year_check.ipynb](notebooks/02_multi_year_check.ipynb) | Multi-year preparation and collision-level dataset generation |
+
+After generating the shared processed dataset, follow Route A. Complete raw-to-processed reproduction has not yet been independently verified during team integration. The original annual source files are not included in the repository.
 
 ## Big Data Processing
 
@@ -179,7 +192,11 @@ Wilson confidence intervals, chi-square tests
 and Cramer's V were calculated.
 
 The observed associations were statistically
-significant but weak in magnitude.
+significant but weak in magnitude. These are conditional severity proportions, not exposure-adjusted driving risks.
+
+![Annual fatal collision percentage by time of day](figures/spark_time_of_day_by_year.png)
+
+Source tables: [annual results](results/spark_annual_analysis.csv), [pooled conditions](results/spark_condition_pooled.csv), [annual conditions](results/spark_condition_by_year.csv) and [chi-square results](results/spark_chi_square.csv).
 
 ## E3: Performance Evaluation
 
@@ -235,10 +252,28 @@ performed once per configuration.
 Pandas was faster across all tested workloads.
 
 However, the relative runtime gap narrowed as
-the dataset size increased.
+the dataset size increased. In the aggregation-only benchmark, the PySpark-to-Pandas median runtime ratio decreased from 12.39 at W1 to 2.52 at W10. This does not demonstrate a performance crossover or distributed-cluster scalability.
+
+![PySpark workload scaling](figures/07_spark_scaling.png)
 
 All 80 formal timing runs returned results
 matching the verified reference outputs.
+
+Source tables: [aggregation timing](results/benchmark_summary.csv), [framework comparison](results/benchmark_comparison.csv), [pipeline timing](results/benchmark_pipeline_summary.csv), [pipeline comparison](results/benchmark_pipeline_comparison.csv) and [memory results](results/benchmark_memory.csv).
+
+## Team Integration Validation
+
+The integration audit compared the submitted result tables and independently checked numerical calculations. The shared processed input matched the original experimental input, and the original results and reproduction archive were preserved.
+
+| Validation category | Checks passed |
+|---|---:|
+| Pooled Pandas/PySpark comparisons (22 condition categories) | 88/88 |
+| Annual summaries and condition groups | 1,360/1,360 |
+| Wilson bounds and chi-square/statistical metrics | 516/516 |
+| Performance result consistency | 184/184 |
+| Total | 2,148/2,148 |
+
+The audit checked stored results and independent validation calculations; it did not rerun the formal benchmarks or all notebooks in the integrated repository. Separate lightweight runtime tests confirmed that Pandas and PySpark could read the shared dataset.
 
 ## Project Structure
 
@@ -250,7 +285,10 @@ matching the verified reference outputs.
         figures/
         docs/
         report/
-        requirements.txt
+        reproduction/        # Separate reproduction evidence
+        requirements.txt    # Core pinned dependencies
+        requirements-member2.txt  # Recorded Member 2 environment
+        start_member2_jupyter.sh
         README.md
 
 ## Limitations
@@ -270,15 +308,18 @@ matching the verified reference outputs.
 ## Team Contributions
 
 Member 1:
-Research analysis, Pandas implementation and
-statistical interpretation.
+Research analysis, raw-data preparation, multi-year collision-level dataset construction, Pandas implementation and statistical interpretation.
 
 Member 2:
 Spark implementation, data verification,
 standardization, cross-framework validation,
 performance evaluation and repository preparation.
 
-The detailed individual contributions and AI usage disclosure are provided in Section 7.5 of the Implementation and Evaluation Report.
+Detailed Member 2 records: [contributions](docs/member2_contribution.md) and [environment](docs/member2_environment.txt). The team Implementation and Evaluation Report provides the detailed individual contributions.
+
+## AI Assistance Disclosure
+
+Both members used OpenAI ChatGPT for coding assistance, debugging, data-cleaning guidance, statistical analysis, interpretation, troubleshooting and documentation editing, including identifying inconsistencies between code outputs and reported results. The team members remain responsible for the final implementation, analysis, interpretation and submitted work. See [Member 2 AI disclosure](docs/member2_ai_disclosure.md) and the team report for further details.
 
 ## Independent-Environment Reproduction
 
@@ -321,3 +362,7 @@ integrity.
 
 The reproduction archive contains 41 original research
 artifacts and two additional documentation files.
+
+## Implementation and Evaluation Report
+
+The `report/` directory currently contains the [Member 1 report](report/Member1_Report_Revised.docx) and [Member 2 technical report](report/m2_technical.docx). The [final combined submission report](report/Group10_Implementation_Report_Submission.docx) is available in this repository.

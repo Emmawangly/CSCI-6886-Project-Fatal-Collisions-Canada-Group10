@@ -28,7 +28,9 @@ _SUCCESS
 # Original data and intermediate datasets
 /data/raw/
 /data/staged/
-/data/processed/
+/data/processed/*
+!/data/processed/.gitkeep
+!/data/processed/collisions_2012_2021.parquet
 
 # Local handoff backups
 /handoff/

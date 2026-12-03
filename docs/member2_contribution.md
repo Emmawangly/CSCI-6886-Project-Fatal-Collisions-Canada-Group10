@@ -95,12 +95,19 @@ Completed activities:
 - Prepared the AI usage disclosure and individual
   contribution documentation.
 
-Remaining activities:
+Subsequent activities:
 
-- Integrate the final team repository.
-- Verify reproduction in a clean environment.
-- Complete final code review and demonstration
-  preparation with the team.
+- Reproduced the Member 2 workflow in a separate local workspace
+  with a newly configured Python environment.
+- Archived the reproduction evidence separately from the original
+  experimental results.
+- Verified the shared dataset and cross-framework results during
+  final team repository integration.
+- Contributed to the combined implementation report and repository
+  documentation.
+
+Remaining activities include final repository publication,
+submission checks and team demonstration preparation.
 
 ## Collaboration
 
@@ -130,8 +137,14 @@ The performance evaluation was conducted on one
 local machine and does not demonstrate multi-node
 distributed-cluster performance.
 
-The final analytical model and complete raw-data
-workflow require integration with Member 1.
+The final analysis uses the existing E1, E2 and E3
+experiments and statistical methods. No additional predictive
+model is planned.
+
+The shared processed dataset and Member 1 preparation notebooks
+are included in the team repository. Complete reproduction from
+the original annual raw-data files has not been independently
+verified.
 
 ## AI Assistance
 

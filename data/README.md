@@ -83,18 +83,76 @@ Valid Other categories are retained in the analysis.
 
 ## 7. Data Access and Reproduction
 
-The Member 2 workflow requires the processed input
-Parquet file at the path specified above.
+### 7.1 Reproduction from the Processed Dataset
 
-Until raw-data preparation is integrated, obtain the
-processed input from the project team.
+The integrated team repository includes the shared input dataset:
 
-The standardized Spark dataset can be regenerated
-using notebooks/05_spark_standardization.ipynb.
+    data/processed/collisions_2012_2021.parquet
 
-The exact annual source inventory and original
-record-cleaning and deduplication procedures must
-be integrated before claiming full raw-data reproducibility.
+This file contains 1,096,085 collision-level records and six original
+variables covering 2012-2021. It is intentionally tracked in Git so
+that reviewers can reproduce downstream analyses without downloading
+the original annual datasets.
+
+After cloning the repository and configuring the documented Python
+and Java environment, run the relevant notebooks from the notebooks
+directory. Notebook 00 provides a Spark environment check.
+
+The processed-data workflow uses Notebook 03 for the Pandas
+baseline, Notebooks 04-06 for Spark verification, standardization
+and statistical analysis, Notebook 07 for performance evaluation,
+and Notebook 08 for final project validation.
+
+The standardized Spark dataset can be regenerated using Notebook 05:
+
+    data/processed/spark_collisions_standardized.parquet
+
+This generated dataset is intentionally excluded from Git.
+
+### 7.2 Reproduction from the Original Annual Data
+
+The original NCDB annual source files are not included in the
+repository. They must be obtained separately from the official
+Transport Canada data source listed in Section 1.
+
+Create a local data/raw/ directory and place the required annual
+files there using the filenames expected by the Member 1 notebooks.
+
+The source code references the following filename conventions:
+
+| Study period | Expected local filename |
+| --- | --- |
+| 2012-2018 | y_YEAR_en.xlsx, replacing YEAR with the relevant year |
+| 2019 | 2019_dataset_en.xlsx |
+| 2020 | y_2020.csv |
+| 2021 | y_2021-fr.csv |
+
+Notebook 01 documents the 2019 Pandas pilot workflow.
+Notebook 02 documents multi-year data preparation and the
+generation of the shared collision-level Parquet dataset.
+
+The raw files, intermediate datasets and generated Spark datasets
+are excluded from Git, while the shared processed input is retained.
+
+Before regenerating the shared dataset or rerunning experiments,
+use a separate local working copy to preserve the submitted
+experimental results.
+
+### 7.3 Scope of Reproducibility
+
+The shared processed dataset was verified against the original
+Member 2 experimental input during team integration.
+
+Independent-environment reproduction evidence for the Member 2
+workflow is available in the reproduction/ directory.
+
+The raw-data preparation notebooks are included in the integrated
+repository. However, complete raw-to-processed reproduction has not
+yet been independently verified during this integration because the
+original annual source files are not available in this working copy.
+
+Runtime and memory measurements may vary across environments.
+Original and reproduced experimental results are retained separately.
 
 ## 8. Analytical Limitations
 
