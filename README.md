@@ -278,8 +278,7 @@ Spark implementation, data verification,
 standardization, cross-framework validation,
 performance evaluation and repository preparation.
 
-The final contribution breakdown and AI usage
-disclosure will be integrated before submission.
+The detailed individual contributions and AI usage disclosure are provided in Section 7.5 of the Implementation and Evaluation Report.
 
 ## Independent-Environment Reproduction
 
