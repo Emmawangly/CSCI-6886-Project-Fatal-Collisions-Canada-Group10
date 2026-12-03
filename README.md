@@ -133,8 +133,7 @@ retained in the repository:
 
     notebooks/03_pandas_benchmark.ipynb
 
-The final Member 1 research workflow and raw-data
-preparation instructions are pending integration.
+The Member 1 research workflow and raw-data preparation process are documented in the project notebooks and supporting documentation.
 
 ## Big Data Processing
 
