@@ -67,6 +67,8 @@ understanding the submitted implementation,
 explaining the experimental methods and results,
 and identifying the limitations of the study.
 
-Further code review and demonstration practice
-will be completed before the final submission.
+Member 2 remains responsible for reviewing and
+understanding the final integrated implementation, explaining
+the experimental methods and results, and preparing for the
+project demonstration.
 
